@@ -1,0 +1,225 @@
+venv\scripts\activate
+
+1st create a virtual env by using 
+----------------------------------
+
+python -m venv test (create a virtual environment)
+	||
+test/scripts/activate (activate venv)
+	||
+pip install Django (install Django inside venv)
+	||
+Django-admin --version (to check the Django version)
+	||
+Django-admin startproject "name of the project" (to create a new project)
+	||
+cd project_name (to target the created project)
+	||
+python manage.py startapp "app_name" (to create a new app inside project)
+	||
+python manage.py runserver (To run the project)
+
+
+steps to create a Django project
+---------------------------------
+
+test/scripts/activate
+	||
+Django-admin --version
+	||
+Django-admin startproject "name of the project"
+	||
+cd project_name 
+	||
+python manage.py startapp "app_name"
+	||
+python manage.py runserver
+
+
+steps to create a model and sql setup/configuration
+----------------------------------------------------
+
+create a projects and app by following above instructions
+			||
+than add projectapp name inside the project folder inside the INSTALLED_APPS
+			||
+than install MySQL (using this command ===  pip install mysqlclient) 
+			||
+than add database section as below type
+(
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'django_db',
+        'USER': "root",
+        'PASSWORD': 'Tiger',
+        'HOST': 'localhost',
+        'PORT': '3306'
+
+    }
+}
+)
+			||
+than open the models in the projectapp folder and add the database fields like also this is called creating model
+ex : ( 
+from django.db import models
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    email = models.EmailField(unique=True)
+    age = models.PositiveIntegerField()
+    dob = models.DateField()
+
+    def __str__(self):
+        return self.name
+)
+			||
+than make the migrations by using (python manage.py makemigrations)  make it only ones
+			||
+before that check the folder there (0001_initial.py) file
+than make migrate by (python manage.py migrate)
+here the password is your db password (Tiger)
+			||
+check the database by running the db cammands
+like ex..
+(create database django_db;
+use django_db;)
+run above the the lines  (reload the schemas u get a tables)
+			||
+to add the data we need admin access so create a admin page login by
+
+python manage.py createsuperuser
+
+add name : admin
+password : 123
+
+			||
+run the server ( python manage.py runserver) 
+than in the path add /admin and add name and password
+			||
+to add the student detail I need model so register the admin
+project folder admin page
+
+import the model 
+from app_name.filename import student
+
+ex 
+from models_app.models import student
+
+admin.site.rigister(student)
+save the file and open the project and reload 
+add the details of the student
+
+			||
+in the db check the project it will appear
+			||
+inside view file in the app (to view the data)
+ex...
+from django.shortcuts import render
+from employee_app.models import Employee
+
+def fecthData(request):
+    employee = Employee.objects.all()
+    return render(request,'employee_app/index.html',
+                  {"a":employee})
+			||
+than create a templates folder and inside the another folder and inside that index.html file
+
+templates\ employee_app \ index.html(file)
+			||
+inside that index.html file add the loop 
+ex...
+	{% for i in a %}
+    <h2>{{i.name}}</h2>
+    <h2>{{i.age}}</h2>
+    <h2>{{i.email}}</h2>
+    <h2>{{i.department}}</h2>
+    <h2>{{i.state}}</h2>
+    {% endfor%}
+			||
+than move to the urls.py there u have to add
+
+from django.contrib import admin
+from django.urls import path
+from employee_app.views import fecthData
+
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('',fecthData)
+]
+			||
+to view the data in the path only run the (http://127.0.0.1:8000/)
+
+
+
+to create a project or to run a project_name
+
+venv\scripts\activate
+		||
+python -m django --version
+		||
+python -m django startproject ORM_Project
+		||
+cd ORM_Project
+		||
+python manage.py startapp ORM_App
+		||
+python manage.py runserver
+
+
+to get a shell
+
+==> python manage.py shell
+
+ORM method :
+------------
+
+import the model
+
+ex : by the command : [from ORM_App.models import Product]
+
+1. To fetch all the record 
+
+Product.objects.all()
+
+2. to get the product/objects data
+
+>>> for i in a:
+...     print(i.product_name)
+...     print(i.price)
+...     print(i.supplier)
+...     print("---------------")
+
+3. fetch the particular record not everything
+
+>>> b = Product.objects.get(id=4)
+>>> print(b)
+
+===> to get single values
+
+>>> print(b.price)
+40000.00
+>>> print(b.supplier)
+chennai
+>>> print(b.ram)
+12GB
+
+4. what type of error we get while using a get
+
+ c = Product.objects.get(product_name="Nokia Smart phone")
+
+show an error
+to handle this =
+
+--->
+ try:
+...     c = Product.objects.get(product_name = "Nokia Smart phone")
+...     print(c.price)
+... except Product.DoesNotExist:
+...     print("product not found")
+
+5. 
+
+
+

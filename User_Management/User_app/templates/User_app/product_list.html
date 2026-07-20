@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Basic HTML structure example" />
+    <title>My First Webpage</title>
+  </head>
+  <body>
+    <center>
+      <h1>Product list</h1>
+      {% for i in products %}
+      <h1>Product ID :{{i.id}}</h1>
+      <h3>Product Name :{{i.name}}</h3>
+      <img src="{{i.product_image.url}}" height="200px" alt="">
+      {% endfor %}
+    </center>
+  </body>
+</html>

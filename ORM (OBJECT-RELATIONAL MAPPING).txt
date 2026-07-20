@@ -1,0 +1,240 @@
+aaxt injp qtxn qbtp
+
+ORM (OBJECT-RELATIONAL MAPPING)
+
+WHAT IS ORM ?
+
+INSTAED OF WRITING A RAW SQL QUERIES WE ARE GOING TO USE PYTHON OBJECT METHODS.
+
+---> Django ORM is a feature that allows developers to interact with database using python objects and methods instead of writing raw sql queries.
+---> it maps database tables to python models and provide methods like create, retrive, update, delete etc...
+
+in SQL : select * from students
+IN Django : Students.objects.all()
+
+ORM Method
+
+
+1. to fetch all the records
+
+to activate the shell
+--> python manage.py shell
+
+===> from product_app import Product
+
+>>> a = product.objects.all()
+>>> print(a)
+
+o/p 
+
+
+>>>>    print(i.product_name)
+... (tab space) print(i.price)
+...     print(i.supplier)
+...     print("------------")
+
+
+2. TO FETCH THE SINGLE SINGLE RECORDS
+
+>>> b = Product.objects.get(product_name = "Realme")  
+>>> print(b)
+Realme
+
+
+>>> print(b.product_name)
+Realme
+>>> print(b.ram)
+8GB
+>>> print(b.price)
+35000.00
+
+3. TO FETCH THE INVALID MEANS NOT IN THE LIST ITEMS
+
+ c = Product.objects.get(product_name = "Nokia")
+
+through an error like 
+ORM_App.models.Product.DoesNotExist: Product matching query does not exist.
+
+TO HANDLE THIS WE USE TRY CATCH METHODS
+
+TRY: 
+	c = Product.objects.get(product_name = "Nokia")
+	print(c)
+except.Product.DoesNotExist:
+	print("product not found")
+
+[give the ans : product not found]
+
+4. TO FETCHING THE ELEMENTS WHICH CONTAINS SAME NAMES
+
+d = Product.objects.get(supplier = "Bengalore")
+
+through an error : ORM_App.models.Product.MultipleObjectsReturned: get() returned more than one Product -- it returned 2!
+
+To handle this :
+>>> try:
+...     d = Product.objects.get(supplier = "Bengalore")
+...     print(d)
+... except Product.MultipleObjectsReturned: 
+...     print("multiple data found")
+... 
+o/p = multiple data found
+
+IN A SINGLE QUERY
+
+c = Product.objects.get(product_name = "Nokia")
+	print(c)
+except.Product.DoesNotExist:
+	print("product not found")
+except Product.MultipleObjectsReturned: 
+        print("multiple data found")
+except.Exception as e:
+	print(e)
+
+5. CREATING A NEW DATA
+	THERE ARE 2 WAYS TO CREATE A NEW DATA
+1. USING CREATE()
+
+>>> Product.objects.create(product_name = "Realme Narzo", ram="4GB", battery="6000", processor="SnapDragon", supplier="Bengalore",price = 20000)
+
+o/p :
+<Product: Realme Narzo>
+
+2. using save()
+
+>>> x = Product(product_name = "Oppo Reno", ram="12GB", battery="6500", processor="MidiaTech", supplier="Bengalore",price = 33000)  
+>>> x.save()
+>>> u = Product.objects.get(product_name="Oppo Reno)
+>>> print(u)
+o/p :
+Oppo Reno
+
+6. Filter: the filter function is used to retrieve a queryset of objects or values that match certain conditions from the database. 
+
+1. TO GET A PERTICULAR DATA FROM THE DATASET :
+
+>>> a = Product.objects.filter(supplier = "Bengalore")
+>>> print(a)
+<QuerySet [<Product: LAVA A44>, <Product: redmi>, <Product: Realme Narzo>, <Product: Oppo Reno>]>
+
+>>> for i in a:
+...     print(i.product_name)
+...     print(i.supplier)
+...     print("-----------")
+
+2. if the data is not in the dataset it will not through an any error just it will print the empty braces
+
+>>> a = Product.objects.filter(product_name="Moto")
+>>> 
+>>> print(a)
+<QuerySet []>
+
+FILTER = filter will not through any error
+---------
+
+ how to solve the error if the object is not found
+ans = use filter
+or 
+use try and except methods
+
+LOOK UP:
+---------
+means to get a particular data
+
+1. ex : to get a only Samsung model
+def :  __contains : it finds record where the field contains the specified value
+>>> a = Product.objects.filter(product_name__contains="Samsung")
+>>> print(a)
+
+o/p:
+<QuerySet [<Product: samsung s23>, <Product: samsung M10>]>
+
+2. to get a Samsung s23 data/mobile
+def : __exact : it finds record where the field matches the exact value
+>>> b = Product.objects.filter(product_name__exact="samsung s23")
+>>> print(b)
+
+o/p:
+<QuerySet [<Product: samsung s23>]>
+
+3. __gt: 
+4. __gte:
+5. __lt:
+6. __lte:
+
+>>> c = Product.objects.filter(price__gt=30000)
+>>> print(c)
+<QuerySet [<Product: Oppo A13>, <Product: Apple 17 Pro>, <Product: Realme>, <Product: Oppo Reno>]>
+>>> for i in c:
+...     print(i.product_name)
+...     print(i.price)
+...     print("----------")
+
+Oppo A13
+40000.00
+----------
+Oppo Reno
+33000.00
+----------
+
+7. __range:
+z = Product.objects.filter(price__range=(25000,50000))
+>>> print(z)
+<QuerySet [<Product: samsung M10>, <Product: Oppo A13>, <Product: Nothing 2A>, <Product: redmi>, <Product: Realme>, <Product: Oppo Reno>]>
+>>> for i in z:
+...     print(i.product_name)
+...     print(i.price)
+...     print("-----------")
+... 
+samsung M10
+26000.00
+-----------
+Oppo A13
+40000.00
+-----------
+Oppo Reno
+33000.00
+-----------
+
+8. Chaining conditions: we can provide the multiple conditions(for complex queries)
+[chaing multiple conditions together for more complex queries.]
+
+a. with in a price range get a products ?
+>>> a = Product.objects.filter(price__gt=25000).filter(product_name__contains="samsung")
+>>> print(a)
+o/p:
+<QuerySet [<Product: samsung M10>]>
+
+4. EXCLUDE : Exclude records that match the given conditions.
+------------
+
+>>> d = Product.objects.exclude(price__gte=10000)
+>>> print(d)
+
+o/p:
+<QuerySet [<Product: LAVA A44>]>
+
+5. AGGREGATIONS : To perform SUM, AVG, MIN, COUNT .....etc 
+-----------------
+
+>>> from django.db.models import Sum,Avg,Min,Max
+
+>>> a = Product.objects.aggregate(Sum("price"))
+>>> print(a)
+o/p:
+{'price__sum': Decimal('358499.960000000')}
+
+>>> b = Product.objects.aggregate(Sum("price"),Avg("price"),Min("price"))
+>>> print(b)
+o/p:
+{'price__sum': Decimal('358499.960000000'), 
+'price__avg': Decimal('35849.9960000000'), 
+'price__min': Decimal('4499.98000000000')}
+
+4. UPDATE DATA :
+----------------
+
+
+
+
+
